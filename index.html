@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MicroWatt TECHNOLOGIE</title>
+  <style>
+    :root{
+      --bg:#f4f6f8; 
+      --card:#ffffff; 
+      --text:#0f1724; 
+      --muted:#566076; 
+      --accent:#0066ff;
+      --success:#16a34a; 
+      --danger:#ef4444; 
+      --glass: blur(6px);
+    }
+
+    body.dark{ 
+      --bg:#0b1020; 
+      --card:#0f1724; 
+      --text:#e6eef8; 
+      --muted:#9aa6c2; 
+      --accent:#00d4ff; 
+      --glass: blur(6px) 
+    }
+
+    *{
+      box-sizing:border-box
+    }
+
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased
+    }
+
+    header{
+      background:linear-gradient(180deg,rgba(255,255,255,0.06),transparent);
+      backdrop-filter:var(--glass);
+      border-bottom:1px solid rgba(0,0,0,0.06);
+      position:sticky;top:0;z-index:40
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:14px 16px;
+      display:flex;gap:12px;
+      align-items:center;
+      justify-content:space-between
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px
+    }
+
+    .logo{
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#7b61ff);
+      box-shadow:0 6px 20px rgba(0,0,0,0.12)
+    }
+
+    nav{
+      display:flex;
+      gap:12px;
+      align-items:center
+    }
+
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px;
+      border-radius:8px;
+      font-weight:600
+    }
+
+    nav a.active, nav a:hover{
+      color:var(--text);
+      background:rgba(0,0,0,0.03)
+    }
+
+    .search{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:var(--card);
+      padding:8px;
+      border-radius:10px;
+      border:1px solid rgba(0,0,0,0.06);
+      width:360px
+    }
+
+    .search input{
+      border:0;
+      background:transparent;
+      outline:none;
+      color:var(--text);
+      width:100%
+    }
+
+    .icons{
+      display:flex;
+      gap:8px;
+      align-items:center
+    }
+
+    .icon{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,0.06);
+      padding:8px;
+      border-radius:10px;
+      cursor:pointer
+    }
+
+    .badge{
+      background:var(--danger);
+      color:#fff;
+      padding:2px 7px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      position:relative;
+      top:-8px;
+      left:-6px
+    }
+
+    main{
+      max-width:1100px;
+      margin:20px auto;
+      padding:0 16px
+    }
+
+    .hero{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px
+    }
+
+    .hero-left{
+      max-width:56%
+    }
+
+    .h-title{
+      font-size:clamp(20px,3.4vw,32px);
+      margin:0 0 8px
+    }
+
+    .h-sub{
+      color:var(--muted);
+      margin:0 0 12px
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap
+    }
+
+    .chip{
+      background:var(--card);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.06);
+      cursor:pointer;
+      color:var(--muted)
+    }
+
+    .chip.active{
+      background:linear-gradient(90deg,var(--accent),#7b61ff);
+      color:#fff;
+      border:0
+    }
+
+    .hero-right{
+      width:36%;min-width:220px;
+      border-radius:12px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+      padding:14px;
+      border:1px solid rgba(0,0,0,0.04)
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px
+    }
+
+    @media(max-width:980px){
+      .grid{grid-template-columns:repeat(3,1fr)} 
+      .hero{flex-direction:column} 
+      .hero-left{max-width:100%}
+      .search{display:none}
+    }
+
+    @media(max-width:720px){
+      .grid{grid-template-columns:repeat(2,1fr)} 
+      nav{display:none} 
+      .menu-btn{display:block}
+    }
+
+    @media(max-width:420px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,0.04);
+      box-shadow:0 8px 22px rgba(2,6,23,0.04);
+      display:flex;
+      flex-direction:column
+    }
+
+    .thumb{
+      aspect-ratio:4/3;
+      background:#0b1224 center/cover no-repeat
+    }
+
+    .content{
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1
+    }
+
+    .title{
+      font-weight:700
+    }
+
+    .desc{
+      color:var(--muted);
+      font-size:13px;
+      flex:1
+    }
+
+    .meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px
+    }
+    
+    .price{
+      font-weight:800
+    }
+
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#7b61ff);
+      color:#fff;
+      padding:9px 12px;
+      border-radius:9px;
+      border:0;cursor:pointer;
+      font-weight:700
+    }
+
+    .btn.ghost{
+      background:transparent;
+      border:1px solid rgba(0,0,0,0.06);
+      color:var(--text)
+    }
+
+    .small{
+      padding:6px 8px;
+      border-radius:8px;
+      font-weight:700
+    }
+
+    /* Cart drawer */
+    .drawer{
+      position:fixed;
+      right:-420px;
+      top:0;
+      height:100vh;
+      width:min(420px,92vw);
+      background:var(--card);
+      box-shadow:-20px 0 40px rgba(2,6,23,0.3);
+      transition:right .28s ease;
+      padding:14px 12px;
+      z-index:60;
+      border-left:1px solid rgba(0,0,0,0.06)
+    }
+
+    .drawer.open{
+      right:0
+    }
+
+    .cart-list{
+      overflow:auto;
+      max-height:64vh;
+      padding:6px;
+      display:grid;
+      gap:10px;
+    }
+
+    .cart-item{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border-radius:10px;
+      padding:8px;
+      border:1px solid rgba(0,0,0,0.04);
+      background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)
+    }
+    
+    .qty{
+      display:flex;
+      align-items:center;
+      gap:6px
+    }
+
+    .qty button{
+      width:30px;
+      height:30px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.06);
+      background:transparent;
+      cursor:pointer}
+
+    /* Modal (checkout) */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(2,6,23,0.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:80
+    }
+
+    .modal.open{
+      display:flex
+    }
+
+    .sheet{
+      background:var(--card);
+      padding:16px;border-radius:12px;
+      width:min(760px,98vw);
+      max-height:90vh;
+      overflow:auto
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px
+    }
+
+    input,select,textarea{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.06);
+      background:transparent;
+      color:var(--text);
+      outline:none
+    }
+
+
+    .hr{
+      height:1px;
+      background:rgba(0,0,0,0.06);
+      margin:10px 0
+    }
+
+    footer{
+      max-width:1100px;
+      margin:30px auto;
+      padding:10px 16px;
+      text-align:center;
+      color:var(--muted)
+    }
+
+    /* tiny helpers */
+    .flex{
+      display:flex;gap:10px;
+      align-items:center
+    }
+
+    .right{
+      margin-left:auto
+    }
+
+    .menu-btn{
+      display:none
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-weight:800"> MicroWatt </div>
+          <div style="font-size:12px;color:var(--muted)"> Boutique en Ligne </div>
+        </div>
+      </div>
+
+      <nav id="nav">Tendances</a>
+        <a href="#">Nouveautés</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="search" role="search" aria-label="Recherche">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#9aa6c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="q" placeholder="Rechercher un produit..." />
+        </div>
+
+        <div class="icons">
+          <button class="icon menu-btn" id="themeBtn" title="Basculer thème">🌗</button>
+          <button class="icon" id="openCartBtn" aria-label="Ouvrir panier">
+            🛒 <span class="badge" id="count">0</span>
+          </button>
+          <button class="icon menu-btn" id="hamb" aria-label="menu">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" style="align-items:flex-start">
+      <div class="hero-left">
+        <h1 class="h-title">Boutique moderne, pro </h1>
+        <p class="h-sub">Design épuré, panier persistant, commande simple. Remplace les images par les tiennes.</p>
+        <div class="chips" id="cats">
+          <button class="chip active" data-cat="all">Tous</button>
+          <button class="chip" data-cat="Tech">Tech</button>
+          <button class="chip" data-cat="Mode">Mode</button>
+          <button class="chip" data-cat="Maison">Maison</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="font-weight:800">Panier rapide</div>
+          <div class="right" style="color:var(--muted)">Articles: <span id="miniCount">0</span></div>
+        </div>
+        <div style="margin-top:10px;color:var(--muted);font-size:14px">Clique sur "Ajouter" pour remplir le panier. Le panier est sauvegardé localement.</div>
+      </div>
+    </div>
+
+    <section class="wrap">
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="drawer" aria-label="Panier">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <strong>Votre panier</strong>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="small" id="clearBtn">Vider</button>
+        <button class="small" id="closeDrawer">✕</button>
+      </div>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="hr"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between"><span>Sous-total</span><strong id="sub">0 XOF</strong></div>
+      <div style="display:flex;align-items:center;justify-content:space-between"><span>Livraison</span><span id="ship">Gratuite</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px"><span>Total</span><strong id="total">0 XOF</strong></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn ghost" id="continueBtn">Continuer mes achats</button>
+        <button class="btn" id="checkoutBtn">Commander</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="modal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="checkoutTitle">Finaliser la commande</h3>
+        <button class="small" id="closeModal">✕</button>
+      </div>
+      <div class="hr"></div>
+      <form id="orderForm">
+        <div class="form-grid">
+          <div class="field"><label>Nom complet</label><input id="name" required /></div>
+          <div class="field"><label>Téléphone</label><input id="phone" required placeholder="+229 01 00 00 00 00" /></div>
+          <div class="field"><label>Email (optionnel)</label><input id="email" type="email" /></div>
+          <div class="field"><label>Ville</label><input id="city" required /></div>
+          <div class="field" style="grid-column:1 / -1"><label>Adresse complète</label><input id="address" required /></div>
+          <div class="field"><label>Livraison</label>
+            <select id="delivery">
+              <option value="pickup">Retrait - Gratuit</option>
+              <option value="city">Livraison urbaine - 1 000 XOF</option>
+              <option value="region">Livraison régionale - 2 500 XOF</option>
+            </select>
+          </div>
+          <div class="field"><label>Paiement</label>
+            <select id="payment">
+              <option value="cod">À la livraison</option>
+              <option value="momo">Mobile Money</option>
+              <option value="card">Carte</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1 / -1"><label>Notes (optionnel)</label><textarea id="notes" rows="3"></textarea></div>
+        </div>
+        <div class="hr"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="color:var(--muted)"><strong id="summaryCount">0 article</strong></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn ghost" id="backToCart">Retour</button>
+            <button type="submit" class="btn" id="confirmOrder">Confirmer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success modal -->
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Commande reçue</h3>
+        <button class="small" id="closeSuccess">✕</button>
+      </div>
+      <div class="hr"></div>
+      <p>Merci ! Votre commande a été enregistrée.</p>
+      <p style="color:var(--muted)">ID commande: <strong id="orderId"></strong></p>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" id="doneBtn">Retour à la boutique</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="contact">
+    <div class="wrap" style="justify-content:center">
+      © <span id="year"></span> MicroWatt — Boutique en Ligne • support@gmail.com
+    </div>
+  </footer>
+
+  <script>
+    // Utils
+    const fmt = n => new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n) + ' XOF';
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+    // Data (change img to your own URLs)
+    const PRODUCTS = [
+      {id:'p1',name:'Casque Bluetooth Neon X1',cat:'Tech',price:24990,img:''},
+      {id:'p2',name:'Sneakers Lumina',cat:'Mode',price:34990,img:''},
+      {id:'p3',name:'Lampe d’ambiance Aura',cat:'Maison',price:17990,img:''},
+      {id:'p4',name:'Montre Pulse',cat:'Tech',price:55990,img:''},
+      {id:'p5',name:'Gourde Thermique Nova',cat:'Sport',price:9990,img:''},
+      {id:'p6',name:'T-shirt HoloWave',cat:'Mode',price:14990,img:''},
+      {id:'p7',name:'Enceinte PulseMini',cat:'Tech',price:21990,img:''},
+      {id:'p8',name:'Plaid NeoSoft',cat:'Maison',price:12990,img:''}
+    ];
+    // Local state
+    let CART = JSON.parse(localStorage.getItem('neon_cart')||'[]');
+    let FILTER='all';
+    // DOM refs
+    const grid = qs('#grid'), countEl = qs('#count'), mini = qs('#miniCount');
+    const drawer = qs('#drawer'), cartList = qs('#cartList');
+    const subEl = qs('#sub'), totalEl = qs('#total'), shipEl = qs('#ship');
+    const modal = qs('#modal'), successModal = qs('#successModal');
+
+    // Render products
+    function render(){
+      const q = (qs('#q').value||'').toLowerCase();
+      const rows = PRODUCTS.filter(p => (FILTER==='all' || p.cat===FILTER) && (p.name.toLowerCase().includes(q) || (p.cat||'').toLowerCase().includes(q)));
+      grid.innerHTML = rows.map(p => `
+        <article class="card" data-id="${p.id}">
+          <div class="thumb" style="background-image:url(${p.img || fallback(p.id)});background-size:cover"></div>
+          <div class="content">
+            <div class="title">${p.name}</div>
+            <div class="desc">${p.cat} • ${fmtPrice(p.price)}</div>
+            <div class="meta">
+              <div class="price">${fmtPrice(p.price)}</div>
+              <button class="btn" data-add="${p.id}">Ajouter</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      qsa('[data-add]').forEach(b => b.addEventListener('click', e=> addToCart(e.currentTarget.dataset.add)));
+    }
+    function fmtPrice(n){ return fmt(n); }
+    function fallback(id){
+      const idx = PRODUCTS.findIndex(p=>p.id===id);
+      const colors = ['00e5ff','7b61ff','ff4d6d','16db65','ffd166'];
+      const c = colors[idx % colors.length];
+      return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#0b1224"/><circle cx="200" cy="150" r="160" fill="#${c}66"/></svg>`)}`;
+    }
+
+    // Cart operations
+    function persist(){ localStorage.setItem('neon_cart', JSON.stringify(CART)); }
+    function addToCart(id, qty=1){
+      const idx = CART.findIndex(i=>i.id===id);
+      if(idx>-1) CART[idx].qty += qty; else CART.push({id,qty});
+      persist(); renderCart(); openDrawer();
+    }
+    function changeQty(id,delta){
+      const i = CART.findIndex(x=>x.id===id);
+      if(i===-1) return;
+      CART[i].qty += delta;
+      if(CART[i].qty<=0) CART.splice(i,1);
+      persist(); renderCart();
+    }
+    function removeItem(id){ CART = CART.filter(x=>x.id!==id); persist(); renderCart(); }
+
+    function cartDetails(){
+      return CART.map(it=>{
+        const p = PRODUCTS.find(x=>x.id===it.id);
+        return { ...p, qty: it.qty, line: p.price * it.qty };
+      });
+    }
+    function subtotal(){ return cartDetails().reduce((s,x)=>s + x.line, 0); }
+    function shippingCost(mode){ if(mode==='city') return 1500; if(mode==='region') return 3500; return 0; }
+
+    // Render cart drawer
+    function renderCart(){
+      countEl.textContent = CART.reduce((s,x)=>s+x.qty,0);
+      mini.textContent = countEl.textContent;
+      const items = cartDetails();
+      if(items.length===0){ cartList.innerHTML = '<div style="color:var(--muted)">Panier vide</div>'; subEl.textContent='0 XOF'; totalEl.textContent='0 XOF'; shipEl.textContent='Gratuite'; return; }
+      cartList.innerHTML = items.map(it=>`
+        <div class="cart-item" data-id="${it.id}">
+          <div style="width:64px;height:64px;border-radius:8px;background-image:url(${it.img || fallback(it.id)});background-size:cover"></div>
+          <div style="flex:1">
+            <div style="font-weight:700">${it.name}</div>
+            <div style="color:var(--muted);font-size:13px">${fmtPrice(it.price)} • ${it.qty}x</div>
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+              <div class="qty">
+                <button onclick="changeQty('${it.id}', -1)">−</button>
+                <div style="min-width:22px;text-align:center">${it.qty}</div>
+                <button onclick="changeQty('${it.id}', 1)">+</button>
+              </div>
+              <div style="margin-left:auto;font-weight:800">${fmtPrice(it.line)}</div>
+            </div>
+          </div>
+          <div style="margin-left:8px"><button onclick="removeItem('${it.id}')" class="small">✕</button></div>
+        </div>
+      `).join('');
+      subEl.textContent = fmtPrice(subtotal());
+      const deliveryMode = qs('#delivery') ? qs('#delivery').value : 'pickup';
+      const ship = shippingCost(deliveryMode);
+      shipEl.textContent = ship===0 ? 'Gratuite' : fmtPrice(ship);
+      totalEl.textContent = fmtPrice(subtotal() + ship);
+    }
+
+    // Drawer controls
+    function openDrawer(){ drawer.classList.add('open'); }
+    function closeDrawer(){ drawer.classList.remove('open'); }
+
+    // Checkout flow
+    function openCheckout(){
+      if(CART.length===0){ openDrawer(); alert('Votre panier est vide'); return; }
+      qs('#summaryCount').textContent = `${CART.reduce((s,x)=>s+x.qty,0)} article(s)`;
+      // prefill delivery in modal payment summary
+      modal.classList.add('open');
+      fillOrderSummary();
+    }
+    function closeCheckout(){ modal.classList.remove('open'); }
+    function fillOrderSummary(){
+      const sub = subtotal();
+      const ship = shippingCost(qs('#delivery') ? qs('#delivery').value : 'pickup');
+      // update summary display inside modal if needed (we use computed fields on submit)
+    }
+
+    function validateForm(){
+      const name = qs('#name').value.trim();
+      const phone = qs('#phone').value.trim();
+      const city = qs('#city').value.trim();
+      const address = qs('#address').value.trim();
+      if(!name || !phone || !city || !address){ alert('Remplissez les champs obligatoires'); return false; }
+      if(CART.length===0){ alert('Panier vide'); return false; }
+      return true;
+    }
+
+    function confirmOrder(e){
+      e.preventDefault();
+      if(!validateForm()) return;
+      const order = {
+        id: 'NS' + Date.now().toString().slice(-8),
+        at: new Date().toISOString(),
+        customer: {
+          name: qs('#name').value, phone: qs('#phone').value, email: qs('#email').value,
+          city: qs('#city').value, address: qs('#address').value
+        },
+        delivery: qs('#delivery').value,
+        payment: qs('#payment').value,
+        notes: qs('#notes').value,
+        items: cartDetails(),
+        totals: {
+          sub: subtotal(),
+          ship: shippingCost(qs('#delivery').value)
+        }
+      };
+      order.totals.total = order.totals.sub + order.totals.ship;
+      // simulate server: store last order
+      localStorage.setItem('neon_last_order', JSON.stringify(order));
+      // clear
+      CART = []; persist(); renderCart(); closeCheckout(); closeDrawer();
+      qs('#orderId').textContent = order.id;
+      successModal.classList.add('open');
+    }
+
+    // Helpers
+    function fmtPrice(n){ return fmt(n); }
+
+     // Events
+    document.addEventListener('click', (e)=>{
+      if(e.target.matches('#openCartBtn')) openDrawer();
+      if(e.target.matches('#closeDrawer')) closeDrawer();
+      if(e.target.matches('#clearBtn')) { if(confirm('Vider le panier ?')){ CART=[]; persist(); renderCart(); } }
+      if(e.target.matches('#continueBtn')) closeDrawer();
+      if(e.target.matches('#checkoutBtn')) openCheckout();
+      if(e.target.matches('#hamb')) qs('#nav').classList.toggle('show');
+      if(e.target.matches('#themeBtn')) document.body.classList.toggle('dark');
+    });
+
+    qs('#q').addEventListener('input', ()=> render());
+    qsa('.chip').forEach(btn => btn.addEventListener('click', e=>{
+      qsa('.chip').forEach(c=>c.classList.remove('active'));
+      e.currentTarget.classList.add('active'); FILTER = e.currentTarget.dataset.cat; render();
+    }));
+    qs('#closeModal').addEventListener('click', closeCheckout);
+    qs('#closeSuccess').addEventListener('click', ()=> successModal.classList.remove('open'));
+    qs('#doneBtn').addEventListener('click', ()=> successModal.classList.remove('open'));
+    qs('#orderForm').addEventListener('submit', confirmOrder);
+    qs('#year').textContent = new Date().getFullYear();
+
+    // init
+    render();
+    renderCart();
+
+    // expose some functions globally for inline handlers
+    window.addToCart = addToCart;
+    window.changeQty = changeQty;
+    window.removeItem = removeItem;
+    // small keyboard accessibility
+    document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeDrawer(); closeCheckout(); successModal.classList.remove('open'); }});
+  </script>
+</body>
+</html>
